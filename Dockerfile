@@ -8,6 +8,7 @@ RUN dnf install -y \
     at-spi2-core \
     cups-libs \
     dbus-libs \
+    ffmpeg \
     gtk3 \
     libXcomposite \
     libXcursor \

@@ -5,6 +5,7 @@ Automates login to https://cypresslakecc.clubhouseonline-e3.com/Member-Central
 
 import argparse
 import os
+import subprocess
 from dotenv import load_dotenv
 from playwright.sync_api import sync_playwright
 import time
@@ -624,6 +625,17 @@ class ClubhouseBot:
         self.playwright.stop()
         if self.video_path:
             self._log(f"Video saved to: {self.video_path}")
+            mp4_path = self.video_path.replace(".webm", ".mp4")
+            result = subprocess.run(
+                ["ffmpeg", "-y", "-i", self.video_path, "-c:v", "libx264", "-movflags", "+faststart", mp4_path],
+                capture_output=True,
+            )
+            if result.returncode == 0:
+                os.remove(self.video_path)
+                self.video_path = mp4_path
+                self._log(f"Video converted to: {self.video_path}")
+            else:
+                self._log(f"ffmpeg conversion failed, keeping .webm")
         self._log("Browser closed")
 
 
