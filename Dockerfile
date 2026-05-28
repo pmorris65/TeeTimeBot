@@ -23,7 +23,13 @@ RUN dnf install -y \
     nspr \
     libdrm \
     mesa-libgbm \
+    tar \
+    xz \
     && dnf clean all
+
+# Install ffmpeg static binary (not available in AL2023 default repos)
+RUN curl -L https://johnvansickle.com/ffmpeg/releases/ffmpeg-release-amd64-static.tar.xz \
+    | tar xJ --wildcards '*/ffmpeg' --strip-components=1 -C /usr/local/bin/
 
 # Set Playwright browser path
 ENV PLAYWRIGHT_BROWSERS_PATH=/opt/playwright

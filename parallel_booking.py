@@ -33,7 +33,7 @@ def _upload_video_to_s3(local_path: str, worker_id: int):
         import boto3
 
         next_sat = get_next_saturday()
-        s3_key = f"videos/{next_sat}/worker-{worker_id}.webm"
+        s3_key = f"videos/{next_sat}/worker-{worker_id}.mp4"
 
         s3 = boto3.client("s3")
         s3.upload_file(local_path, bucket, s3_key)
@@ -91,7 +91,7 @@ def _wait_until_open(tag: str, tee_time_open: str):
     """Sleep until tee times open at the configured time in ET."""
     open_hour, open_minute = _parse_open_time(tee_time_open)
     now = datetime.now(ET)
-    target = now.replace(hour=open_hour, minute=open_minute, second=0, microsecond=0)
+    target = now.replace(hour=open_hour, minute=open_minute, second=2, microsecond=0)
     delta = (target - now).total_seconds()
     period = "AM" if open_hour < 12 else "PM"
     display_hour = open_hour % 12 or 12
