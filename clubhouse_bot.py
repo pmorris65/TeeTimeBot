@@ -618,9 +618,10 @@ class ClubhouseBot:
         """Close the browser"""
         if self.context:
             video = self.page.video
+            self.context.close()
+            # video.path() is only valid after context.close() finalizes the file
             if video:
                 self.video_path = video.path()
-            self.context.close()
         self.browser.close()
         self.playwright.stop()
         if self.video_path:
